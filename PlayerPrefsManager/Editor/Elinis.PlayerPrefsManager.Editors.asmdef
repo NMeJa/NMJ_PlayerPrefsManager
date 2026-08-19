@@ -1,0 +1,18 @@
+{
+    "name": "Elinis.PlayerPrefsManager.Editors",
+    "rootNamespace": "Elinis.PlayerPrefsManager.Editors",
+    "references": [
+        "GUID:51f44d8d30426224aa4510ca4a84ea33"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
