@@ -1,8 +1,12 @@
 {
-    "name": "Elinis.PlayerPrefsManager.Runtime",
-    "rootNamespace": "Elinis.PlayerPrefsManager.Runtime",
-    "references": [],
-    "includePlatforms": [],
+    "name": "NMJ.Prefs.Editor",
+    "rootNamespace": "NMJ.Prefs.Editor",
+    "references": [
+        "GUID:51f44d8d30426224aa4510ca4a84ea33"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,

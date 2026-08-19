@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace Elinis.PlayerPrefsManager.Editors
+namespace NMJ.Prefs.Editor
 {
 	[Serializable]
 	public class PlayerPrefNotificationData
@@ -21,7 +21,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 		private static bool isInitialized = false;
 		private const double CheckInterval = 0.5;
 
-		private const string TRACKED_KEYS_PREF = "Elinis.PlayerPrefChangeNotifier_TrackedKeys";
+		private const string TRACKED_KEYS_PREF = "NMJ.Prefs.PlayerPrefChangeNotifier_TrackedKeys";
 
 		public static void Initialize()
 		{

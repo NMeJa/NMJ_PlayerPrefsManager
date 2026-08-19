@@ -2,7 +2,7 @@ using System;
 using UnityEditor;
 using UnityEngine;
 
-namespace Elinis.PlayerPrefsManager.Editors
+namespace NMJ.Prefs.Editor
 {
 	public class TextInputDialog : EditorWindow
 	{

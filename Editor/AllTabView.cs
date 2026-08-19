@@ -2,9 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using PPM = Elinis.PlayerPrefsManager.Runtime.PlayerPrefsManager;
 
-namespace Elinis.PlayerPrefsManager.Editors
+namespace NMJ.Prefs.Editor
 {
 	// NOTE: Not currently instantiated by the PlayerPrefsManagerWindow (which builds its own inline
 	// list + category dropdown for All tab). Kept and fixed as a lighter-weight, reusable
@@ -103,7 +102,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 
 					keyLabel.text = key;
 
-					if (!PPM.TryResolveDisplayEntry(key, showAdvanced, out var type, out var value))
+					if (!PlayerPrefsManager.TryResolveDisplayEntry(key, showAdvanced, out var type, out var value))
 					{
 						type = "unknown";
 						value = "N/A";

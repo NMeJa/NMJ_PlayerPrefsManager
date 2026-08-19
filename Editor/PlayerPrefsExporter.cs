@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
-using PPM = Elinis.PlayerPrefsManager.Runtime.PlayerPrefsManager;
 
-namespace Elinis.PlayerPrefsManager.Editors
+namespace NMJ.Prefs.Editor
 {
 	public static class PlayerPrefsExporter
 	{
@@ -36,7 +35,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 
 			foreach (var k in rawKeys)
 			{
-				if (!PPM.TryResolveDisplayEntry(k, preferAdvanced: true, out var type, out var value))
+				if (!PlayerPrefsManager.TryResolveDisplayEntry(k, preferAdvanced: true, out var type, out var value))
 					continue;
 
 				exportList.Add(new PlayerPrefEntry { key = k, type = type, value = value });
@@ -51,7 +50,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 
 			var transformCount = exportList.Count(e => e.type == "transform");
 			if (transformCount > 0)
-				Debug.LogWarning($"[Elinis] Exported {transformCount} transform pref(s) for reference only - " +
+				Debug.LogWarning($"[NMJ] Exported {transformCount} transform pref(s) for reference only - " +
 								 "they won't be re-created on import (see PlayerPrefsImporter).");
 		}
 	}

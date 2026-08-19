@@ -1,17 +1,17 @@
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 
-namespace Elinis.PlayerPrefsManager.Runtime
+namespace NMJ.Prefs
 {
 	/// <summary>
-	/// Showcase and test script for Elinis.PlayerPrefsManager.
+	/// Showcase and test script for NMJ.Prefs.
 	/// Attach this script to a GameObject in your scene or use ContextMenu commands in the Inspector.
 	/// </summary>
 	public class PlayerPrefsManagerDemo : MonoBehaviour
 	{
 		[Header("Sample Inputs")]
 
-		public string sampleString = "Hello Elinis!";
+		public string sampleString = "Hello NMJ!";
 		public int sampleInt = 42;
 		public float sampleFloat = 3.14159f;
 		public bool sampleBool = true;
@@ -34,7 +34,7 @@ namespace Elinis.PlayerPrefsManager.Runtime
 		[ContextMenu("Save Sample PlayerPrefs")]
 		public void SaveSamplePrefs()
 		{
-			Debug.Log("--- [Elinis.PlayerPrefsManager] Saving Sample Prefs ---");
+			Debug.Log("--- [NMJ.Prefs] Saving Sample Prefs ---");
 
 			PlayerPrefsManager.SetInt("Demo_Int", sampleInt);
 			PlayerPrefsManager.SetFloat("Demo_Float", sampleFloat);
@@ -57,7 +57,7 @@ namespace Elinis.PlayerPrefsManager.Runtime
 		[SuppressMessage("ReSharper", "SuggestVarOrType_SimpleTypes")]
 		public void LoadAndPrintSamplePrefs()
 		{
-			Debug.Log("--- [Elinis.PlayerPrefsManager] Reading Sample Prefs ---");
+			Debug.Log("--- [NMJ.Prefs] Reading Sample Prefs ---");
 
 			int iVal = PlayerPrefsManager.GetInt("Demo_Int");
 			float fVal = PlayerPrefsManager.GetFloat("Demo_Float");
@@ -85,7 +85,7 @@ namespace Elinis.PlayerPrefsManager.Runtime
 		[ContextMenu("Delete Sample PlayerPrefs")]
 		public void DeleteSamplePrefs()
 		{
-			Debug.Log("--- [Elinis.PlayerPrefsManager] Deleting Sample Prefs ---");
+			Debug.Log("--- [NMJ.Prefs] Deleting Sample Prefs ---");
 
 			string[] keysToDelete =
 			{
@@ -107,7 +107,7 @@ namespace Elinis.PlayerPrefsManager.Runtime
 		{
 			if (!showOnGUI) return;
 
-			GUILayout.BeginArea(new Rect(10, 10, 260, 220), "Elinis PlayerPrefs Demo", GUI.skin.window);
+			GUILayout.BeginArea(new Rect(10, 10, 260, 220), "NMJ PlayerPrefs Demo", GUI.skin.window);
 			GUILayout.Space(10);
 
 			if (GUILayout.Button("Save Sample Prefs", GUILayout.Height(35)))
@@ -127,7 +127,7 @@ namespace Elinis.PlayerPrefsManager.Runtime
 
 			GUILayout.Space(5);
 			GUILayout.Label("Check Unity Console or open:", GUI.skin.label);
-			GUILayout.Label("Tools > Elinis > PlayerPrefs Manager", GUI.skin.label);
+			GUILayout.Label("Tools > NMJ > PlayerPrefs Manager", GUI.skin.label);
 
 			GUILayout.EndArea();
 		}

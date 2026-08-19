@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEditor;
 using UnityEngine;
-using PPM = Elinis.PlayerPrefsManager.Runtime.PlayerPrefsManager;
 
-namespace Elinis.PlayerPrefsManager.Editors
+namespace NMJ.Prefs.Editor
 {
 	public static class PlayerPrefsImporter
 	{
@@ -28,7 +27,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 			var path = EditorUtility.OpenFilePanel("Import PlayerPrefs from JSON", Application.dataPath, "json");
 			if (string.IsNullOrEmpty(path))
 			{
-				Debug.LogWarning("[Elinis] No file selected for import.");
+				Debug.LogWarning("[NMJ] No file selected for import.");
 				return;
 			}
 
@@ -40,13 +39,13 @@ namespace Elinis.PlayerPrefsManager.Editors
 			}
 			catch (Exception ex)
 			{
-				Debug.LogError("[Elinis] Failed to parse JSON: " + ex.Message);
+				Debug.LogError("[NMJ] Failed to parse JSON: " + ex.Message);
 				return;
 			}
 
 			if (wrapper?.prefs == null)
 			{
-				Debug.LogError("[Elinis] JSON file is not in the correct format (missing 'prefs' array).");
+				Debug.LogError("[NMJ] JSON file is not in the correct format (missing 'prefs' array).");
 				return;
 			}
 
@@ -68,13 +67,13 @@ namespace Elinis.PlayerPrefsManager.Editors
 					else
 					{
 						skipped++;
-						Debug.LogWarning($"[Elinis] Could not import key '{entry.key}' ({entry.type}): '{entry.value}'");
+						Debug.LogWarning($"[NMJ] Could not import key '{entry.key}' ({entry.type}): '{entry.value}'");
 					}
 				}
 				catch (Exception ex)
 				{
 					skipped++;
-					Debug.LogError($"[Elinis] Error importing key '{entry.key}': {ex.Message}");
+					Debug.LogError($"[NMJ] Error importing key '{entry.key}': {ex.Message}");
 				}
 			}
 
@@ -91,27 +90,27 @@ namespace Elinis.PlayerPrefsManager.Editors
 			{
 				case "int":
 					if (!int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var i)) return false;
-					PPM.SetInt(key, i);
+					PlayerPrefsManager.SetInt(key, i);
 					return true;
 
 				case "float":
 					if (!float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var f)) return false;
-					PPM.SetFloat(key, f);
+					PlayerPrefsManager.SetFloat(key, f);
 					return true;
 
 				case "string":
-					PPM.SetString(key, value ?? string.Empty);
+					PlayerPrefsManager.SetString(key, value ?? string.Empty);
 					return true;
 
 				case "bool":
 					if (!bool.TryParse(value, out var b)) return false;
-					PPM.SetBool(key, b);
+					PlayerPrefsManager.SetBool(key, b);
 					return true;
 
 				case "color":
 				{
 					if (!TryParseRgba(value, out var color)) return false;
-					PPM.SetColor(key, color);
+					PlayerPrefsManager.SetColor(key, color);
 					return true;
 				}
 
@@ -119,7 +118,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 				{
 					var p = ParseFloatList(value);
 					if (p == null || p.Length != 2) return false;
-					PPM.SetVector2(key, new Vector2(p[0], p[1]));
+					PlayerPrefsManager.SetVector2(key, new Vector2(p[0], p[1]));
 					return true;
 				}
 
@@ -127,7 +126,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 				{
 					var p = ParseFloatList(value);
 					if (p == null || p.Length != 3) return false;
-					PPM.SetVector3(key, new Vector3(p[0], p[1], p[2]));
+					PlayerPrefsManager.SetVector3(key, new Vector3(p[0], p[1], p[2]));
 					return true;
 				}
 
@@ -135,7 +134,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 				{
 					var p = ParseFloatList(value);
 					if (p == null || p.Length != 4) return false;
-					PPM.SetVector4(key, new Vector4(p[0], p[1], p[2], p[3]));
+					PlayerPrefsManager.SetVector4(key, new Vector4(p[0], p[1], p[2], p[3]));
 					return true;
 				}
 
@@ -143,7 +142,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 				{
 					var p = ParseFloatList(value);
 					if (p == null || p.Length != 4) return false;
-					PPM.SetQuaternion(key, new Quaternion(p[0], p[1], p[2], p[3]));
+					PlayerPrefsManager.SetQuaternion(key, new Quaternion(p[0], p[1], p[2], p[3]));
 					return true;
 				}
 

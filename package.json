@@ -1,0 +1,26 @@
+{
+  "name": "com.nmj_gd.playerprefsmanager",
+  "version": "1.0.0",
+  "displayName": "NMJ PlayerPrefs Manager",
+  "description": "An extended PlayerPrefs API and a cross-platform Editor window.\n\nAdds bool, Color, Vector2/3/4, Quaternion and Transform on top of Unity's int/float/string, tracking each key's type automatically.\n\nThe Editor window (Tools > NMJ > PlayerPrefs Manager) lists every pref on Windows, macOS and Linux with live change monitoring, inline editing, search, type filtering, pinning, categories, hide rules, change notifications and JSON export/import.",
+  "unity": "2021.2",
+  "keywords": [
+    "NMJ",
+    "PlayerPrefs",
+    "Editor",
+    "EditorTool",
+    "EditorWindow",
+    "Preferences",
+    "Settings",
+    "Save",
+    "Debug",
+    "Utility"
+  ],
+  "author": {
+    "name": "NMJ",
+    "email": "nmjgames1@gmail.com",
+    "url": "https://github.com/NMeJa"
+  },
+  "dependencies": {},
+  "type": "tool"
+}

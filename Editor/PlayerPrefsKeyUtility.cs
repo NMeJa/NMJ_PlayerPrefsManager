@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Elinis.PlayerPrefsManager.Editors
+namespace NMJ.Prefs.Editor
 {
 	/// <summary>
 	/// Small platform-agnostic helpers shared by the editor window and the exporter/importer.

@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using Microsoft.Win32;
 
-namespace Elinis.PlayerPrefsManager.Editors
+namespace NMJ.Prefs.Editor
 {
 	[SuppressMessage("ReSharper", "StringLiteralTypo")]
 	[SuppressMessage("ReSharper", "IdentifierTypo")]

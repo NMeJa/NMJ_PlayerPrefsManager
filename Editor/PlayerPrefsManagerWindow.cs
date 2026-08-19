@@ -6,9 +6,8 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
-using PPM = Elinis.PlayerPrefsManager.Runtime.PlayerPrefsManager;
 
-namespace Elinis.PlayerPrefsManager.Editors
+namespace NMJ.Prefs.Editor
 {
 	public class PlayerPrefsManagerWindow : EditorWindow
 	{
@@ -95,7 +94,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 
 		private string selectedTypeFilter = "All";
 
-		[MenuItem("Tools/Elinis/PlayerPrefs Manager")]
+		[MenuItem("Tools/NMJ/PlayerPrefs Manager")]
 		public static void ShowWindow()
 		{
 			var wnd = GetWindow<PlayerPrefsManagerWindow>();
@@ -411,7 +410,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 													$"Are you sure you want to delete all {allKeys.Length} PlayerPrefs?\n\nThis action cannot be undone.",
 													"Delete All", "Cancel"))
 					{
-						PPM.DeleteAll();
+						PlayerPrefsManager.DeleteAll();
 						RefreshAllTabs();
 					}
 				}) { text = "Delete All" };
@@ -532,7 +531,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 					if (entryType == "color")
 					{
 						swatch.style.display = DisplayStyle.Flex;
-						swatch.style.backgroundColor = PPM.GetColor(key, Color.white);
+						swatch.style.backgroundColor = PlayerPrefsManager.GetColor(key, Color.white);
 					}
 					else
 					{
@@ -660,7 +659,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 						var userKey = playerPrefKeys[idx];
 						if (TrySaveDetailValue(userKey, typeField.value))
 						{
-							lastUpdatedTimes[showAdvancedValues ? PPM.GetTrackingKey(userKey) : userKey] = NowStamp();
+							lastUpdatedTimes[showAdvancedValues ? PlayerPrefsManager.GetTrackingKey(userKey) : userKey] = NowStamp();
 							SaveChanges();
 							PlayerPrefs.Save();
 						}
@@ -690,7 +689,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 														$"Are you sure you want to delete the PlayerPref '{userKey}'?\n\nThis action cannot be undone.",
 														"Delete", "Cancel"))
 						{
-							PPM.DeleteKey(userKey);
+							PlayerPrefsManager.DeleteKey(userKey);
 							PlayerPrefs.Save();
 							RefreshAllTabs();
 						}
@@ -732,36 +731,36 @@ namespace Elinis.PlayerPrefsManager.Editors
 					case "bool":
 					{
 						if (!bool.TryParse(valueField.value, out var b)) return false;
-						PPM.SetBool(userKey, b);
+						PlayerPrefsManager.SetBool(userKey, b);
 						return true;
 					}
 					case "color":
 					{
-						PPM.SetColor(userKey, colorField.value);
+						PlayerPrefsManager.SetColor(userKey, colorField.value);
 						return true;
 					}
 					case "vector2":
 					{
 						var v = ParseVector(valueField.value, 2);
-						PPM.SetVector2(userKey, new Vector2(v[0], v[1]));
+						PlayerPrefsManager.SetVector2(userKey, new Vector2(v[0], v[1]));
 						return true;
 					}
 					case "vector3":
 					{
 						var v = ParseVector(valueField.value, 3);
-						PPM.SetVector3(userKey, new Vector3(v[0], v[1], v[2]));
+						PlayerPrefsManager.SetVector3(userKey, new Vector3(v[0], v[1], v[2]));
 						return true;
 					}
 					case "vector4":
 					{
 						var v = ParseVector(valueField.value, 4);
-						PPM.SetVector4(userKey, new Vector4(v[0], v[1], v[2], v[3]));
+						PlayerPrefsManager.SetVector4(userKey, new Vector4(v[0], v[1], v[2], v[3]));
 						return true;
 					}
 					case "quaternion":
 					{
 						var v = ParseVector(valueField.value, 4);
-						PPM.SetQuaternion(userKey, new Quaternion(v[0], v[1], v[2], v[3]));
+						PlayerPrefsManager.SetQuaternion(userKey, new Quaternion(v[0], v[1], v[2], v[3]));
 						return true;
 					}
 					default:
@@ -839,7 +838,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 						var value = newPrefValueField.value;
 						if (string.IsNullOrEmpty(key)) return;
 
-						if (PPM.HasKey(key) &&
+						if (PlayerPrefsManager.HasKey(key) &&
 							!EditorUtility.DisplayDialog("Key Already Exists",
 														 $"A PlayerPref named '{key}' already exists. Overwrite it?",
 														 "Overwrite", "Cancel"))
@@ -850,36 +849,36 @@ namespace Elinis.PlayerPrefsManager.Editors
 						switch (type)
 						{
 							case "int":
-								if (int.TryParse(value, out var i)) PPM.SetInt(key, i);
+								if (int.TryParse(value, out var i)) PlayerPrefsManager.SetInt(key, i);
 								break;
 							case "float":
-								if (float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var f)) PPM.SetFloat(key, f);
+								if (float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var f)) PlayerPrefsManager.SetFloat(key, f);
 								break;
 							case "string":
-								PPM.SetString(key, value);
+								PlayerPrefsManager.SetString(key, value);
 								break;
 							case "bool":
-								PPM.SetBool(key, value.Trim().ToLower() is "true" or "1");
+								PlayerPrefsManager.SetBool(key, value.Trim().ToLower() is "true" or "1");
 								break;
 							case "color":
 								if (ColorUtility.TryParseHtmlString(value.StartsWith("#") ? value : "#" + value, out var c))
-									PPM.SetColor(key, c);
+									PlayerPrefsManager.SetColor(key, c);
 								break;
 							case "vector2":
 								var v2 = ParseVector(value, 2);
-								PPM.SetVector2(key, new Vector2(v2[0], v2[1]));
+								PlayerPrefsManager.SetVector2(key, new Vector2(v2[0], v2[1]));
 								break;
 							case "vector3":
 								var v3 = ParseVector(value, 3);
-								PPM.SetVector3(key, new Vector3(v3[0], v3[1], v3[2]));
+								PlayerPrefsManager.SetVector3(key, new Vector3(v3[0], v3[1], v3[2]));
 								break;
 							case "vector4":
 								var v4 = ParseVector(value, 4);
-								PPM.SetVector4(key, new Vector4(v4[0], v4[1], v4[2], v4[3]));
+								PlayerPrefsManager.SetVector4(key, new Vector4(v4[0], v4[1], v4[2], v4[3]));
 								break;
 							case "quaternion":
 								var q = ParseVector(value, 4);
-								PPM.SetQuaternion(key, new Quaternion(q[0], q[1], q[2], q[3]));
+								PlayerPrefsManager.SetQuaternion(key, new Quaternion(q[0], q[1], q[2], q[3]));
 								break;
 						}
 
@@ -925,7 +924,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 
 		private string FormatColorForDisplay(string key)
 		{
-			var c = PPM.GetColor(key, Color.white);
+			var c = PlayerPrefsManager.GetColor(key, Color.white);
 			return (ColorDisplayMode)colorDisplayModeIndex switch
 			{
 				ColorDisplayMode.Rgba => $"RGBA({c.r:F2}, {c.g:F2}, {c.b:F2}, {c.a:F2})",
@@ -937,7 +936,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 		{
 			keyField.value = userKey;
 
-			if (!PPM.TryResolveDisplayEntry(userKey, showAdvancedValues, out var type, out var rawValue))
+			if (!PlayerPrefsManager.TryResolveDisplayEntry(userKey, showAdvancedValues, out var type, out var rawValue))
 			{
 				type = "";
 				rawValue = "";
@@ -948,7 +947,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 
 			var isColor = type == "color";
 			colorField.style.display = isColor ? DisplayStyle.Flex : DisplayStyle.None;
-			if (isColor) colorField.SetValueWithoutNotify(PPM.GetColor(userKey, Color.white));
+			if (isColor) colorField.SetValueWithoutNotify(PlayerPrefsManager.GetColor(userKey, Color.white));
 
 			ResetEditControls();
 		}
@@ -1000,7 +999,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 			foreach (var raw in rawKeys)
 			{
 				if (hideSystemPrefs && PlayerPrefsKeyUtility.IsSystemKey(raw)) continue;
-				if (!PPM.TryResolveDisplayEntry(raw, showAdvancedValues, out var type, out var value)) continue;
+				if (!PlayerPrefsManager.TryResolveDisplayEntry(raw, showAdvancedValues, out var type, out var value)) continue;
 				if (HidePlayerPrefContains is { Length: > 0 } && hideSeekTabView != null && hideSeekTabView.ShouldHideKey(raw, hideSeekTabName)) continue;
 
 				if (type == "color") value = FormatColorForDisplay(raw);
@@ -1132,7 +1131,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 			var rawKeys = storageAccessor?.GetKeys(true) ?? Array.Empty<string>();
 			currentPlayerPrefs = new HashSet<string>(rawKeys);
 
-			var trackedKeysToRemove = lastKnownValues.Keys.Where(k => !PPM.HasKey(k) && !PlayerPrefs.HasKey(k)).ToList();
+			var trackedKeysToRemove = lastKnownValues.Keys.Where(k => !PlayerPrefsManager.HasKey(k) && !PlayerPrefs.HasKey(k)).ToList();
 			foreach (var key in trackedKeysToRemove)
 			{
 				lastKnownValues.Remove(key);
@@ -1144,10 +1143,10 @@ namespace Elinis.PlayerPrefsManager.Editors
 
 			foreach (var rawKey in rawKeys)
 			{
-				var trackingKey = showAdvancedValues ? PPM.GetTrackingKey(rawKey) : rawKey;
+				var trackingKey = showAdvancedValues ? PlayerPrefsManager.GetTrackingKey(rawKey) : rawKey;
 				if (!touchedTrackingKeys.Add(trackingKey)) continue;
 
-				if (!PPM.TryResolveDisplayEntry(trackingKey, showAdvancedValues, out _, out var value)) continue;
+				if (!PlayerPrefsManager.TryResolveDisplayEntry(trackingKey, showAdvancedValues, out _, out var value)) continue;
 
 				if (!lastKnownValues.TryGetValue(trackingKey, out var previous))
 				{

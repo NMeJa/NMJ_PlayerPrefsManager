@@ -1,0 +1,41 @@
+# UPM package repository — this is a package, not a Unity project.
+# Only package sources, their .meta files and the package manifest belong here.
+
+# IDE / build output
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.unityproj
+*.booproj
+*.pidb
+*.svd
+*.opendb
+*.VC.db
+obj/
+Temp/
+Library/
+Logs/
+
+# Debug symbols
+*.pdb
+*.mdb
+*.pdb.meta
+*.mdb.meta
+*.pidb.meta
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Unity crash reports
+sysinfo.txt
+
+# Packed artifacts
+*.unitypackage
+*.tgz

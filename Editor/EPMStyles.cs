@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Elinis.PlayerPrefsManager.Editors
+namespace NMJ.Prefs.Editor
 {
 	/// <summary>
 	/// Shared style constants and utilities for the PlayerPrefs Editor window.

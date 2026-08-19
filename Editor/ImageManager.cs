@@ -4,12 +4,12 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace Elinis.PlayerPrefsManager.Editors
+namespace NMJ.Prefs.Editor
 {
 	public class ImageManager
 	{
 		// Keep this ID unique
-		private const string ID = "[ElinisPlayerPrefsManager] com.elinis.playerprefsmanager";
+		private const string ID = "[NMJPrefsManager] com.nmj_gd.playerprefsmanager";
 
 		private static string imageManagerPath;
 
@@ -27,7 +27,7 @@ namespace Elinis.PlayerPrefsManager.Editors
 				return imageManagerPath;
 			}
 
-			throw new Exception("Cannot find Elinis ImageManager.cs in the project.");
+			throw new Exception("Cannot find NMJ ImageManager.cs in the project.");
 		}
 
 		public static Texture2D GetOsIcon()

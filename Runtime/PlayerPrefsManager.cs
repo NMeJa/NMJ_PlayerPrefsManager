@@ -2,15 +2,20 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Elinis.PlayerPrefsManager.Runtime
+namespace NMJ.Prefs
 {
 	/// <summary>
 	/// Unified PlayerPrefs manager supporting extended types beyond int/float/string.
-	/// Uses "_ept" (Elinis PlayerPrefs Type) suffix to track type metadata automatically.
+	/// Uses an "_ept" suffix to track type metadata automatically.
 	/// </summary>
 	public static class PlayerPrefsManager
 	{
-		/// <summary>Suffix appended to keys to store their type metadata.</summary>
+		/// <summary>
+		/// Suffix appended to keys to store their type metadata. The letters are a leftover of an
+		/// earlier name for this package and are deliberately frozen: the suffix is written into
+		/// real user data (registry values on Windows, plist/xml entries elsewhere), so changing it
+		/// would orphan every pref already written by a shipped build.
+		/// </summary>
 		private const string TypeSuffix = "_ept";
 
 		private const string UnknownType = "unknown";

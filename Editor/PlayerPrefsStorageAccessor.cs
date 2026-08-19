@@ -15,7 +15,7 @@ using System.Xml;
 using System.Xml.Linq;
 #endif
 
-namespace Elinis.PlayerPrefsManager.Editors
+namespace NMJ.Prefs.Editor
 {
 	/// <summary>
 	/// Abstract base for cross-platform PlayerPrefs storage access (registry on Windows, plist on Mac, xml on Linux).
